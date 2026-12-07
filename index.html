@@ -647,6 +647,184 @@
       align-items: center;
     }
 
+    /* Interactive Labs */
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1.15rem;
+    }
+    .lab-head {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .lab-head h2 { margin: 0; font-size: 1.05rem; }
+    .lab-head span { display: block; font-size: 0.85rem; color: var(--muted); direction: ltr; text-align: right; }
+    .lab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1rem;
+      align-items: center;
+      padding: 0.75rem 0.9rem;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      margin-bottom: 0.85rem;
+      font-size: 0.86rem;
+    }
+    .lab-controls label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .lab-controls select, .lab-controls input[type="text"] {
+      padding: 0.32rem 0.55rem;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #fff;
+      font: inherit;
+      font-size: 0.84rem;
+    }
+    .lab-controls input[type="range"] { accent-color: var(--accent); cursor: pointer; }
+    .lab-preview {
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 1rem;
+      background: #fcfdff;
+      margin-bottom: 0.75rem;
+    }
+    .lab-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      justify-self: start;
+    }
+    .lab-jump:hover { background: var(--accent); color: #fff; }
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      margin-top: 0.75rem;
+    }
+    .flow-node {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem;
+      background: #fff;
+      text-align: center;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    }
+    .flow-node.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+    .flow-node.done {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+    }
+    .url-parts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      direction: ltr;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      margin-bottom: 0.5rem;
+    }
+    .url-seg {
+      padding: 0.28rem 0.6rem;
+      border-radius: 7px;
+      font-weight: 600;
+    }
+    .seg-proto { background: #dbeafe; color: #1e40af; }
+    .seg-domain { background: #dcfce7; color: #166534; }
+    .seg-path { background: #fef3c7; color: #92400e; }
+    .sim-viewport {
+      border: 2px solid #64748b;
+      border-radius: 10px;
+      padding: 0.75rem;
+      background: #fff;
+      overflow: hidden;
+      margin: 0 auto;
+      transition: width 0.1s;
+    }
+    .img-sim-box {
+      border-radius: 7px;
+      padding: 0.65rem;
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 0.55rem;
+    }
+    .img-sim-box.broken {
+      background: #f8fafc !important;
+      color: var(--err);
+      border: 2px dashed var(--err);
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.55rem;
+      margin-bottom: 0.85rem;
+    }
+    .spec-opt {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .box-stage {
+      background: #fffbeb;
+      border: 1px dashed #f59e0b;
+      border-radius: 10px;
+      padding: 0.5rem;
+      overflow-x: auto;
+    }
+    .box-demo {
+      background: #ecfdf5;
+      color: var(--ink);
+      transition: all 0.15s;
+    }
+    .box-inner {
+      background: #eff6ff;
+      border: 1px dashed #60a5fa;
+      padding: 0.6rem 0.75rem;
+      border-radius: 6px;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
     footer {
       text-align: center;
       padding: 1.5rem 1rem 2.25rem;
@@ -665,6 +843,7 @@
         padding-top: 0.65rem;
       }
       .fc-card { min-height: 340px; }
+      .flow-steps { grid-template-columns: 1fr; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -672,7 +851,7 @@
     }
 
     @media print {
-      .tabs-bar, .toolbar, #panel-quiz, #panel-cards { display: none !important; }
+      .tabs-bar, .toolbar, #panel-labs, #panel-quiz, #panel-cards, .lab-jump { display: none !important; }
       #panel-summary { display: block !important; }
       details.lecture { break-inside: avoid; box-shadow: none; }
     }
@@ -700,6 +879,11 @@
       <button class="tab-btn" role="tab" id="tab-summary" aria-selected="true" aria-controls="panel-summary" data-tab="summary">
         <span>📖 الملخص الشامل</span>
         <span dir="ltr">Summary</span>
+        <span class="count">6</span>
+      </button>
+      <button class="tab-btn" role="tab" id="tab-labs" aria-selected="false" aria-controls="panel-labs" data-tab="labs">
+        <span>🧪 أمثلة تفاعلية</span>
+        <span dir="ltr">Labs</span>
         <span class="count">6</span>
       </button>
       <button class="tab-btn" role="tab" id="tab-quiz" aria-selected="false" aria-controls="panel-quiz" data-tab="quiz">
@@ -839,6 +1023,7 @@
               </table>
             </div>
           </article>
+          <button class="lab-jump" type="button" data-jump-lab="lab-1">🧪 جرّب المثال التفاعلي: محاكي DNS وتحليل URL | Try Interactive Lab →</button>
         </div>
       </details>
 
@@ -908,6 +1093,7 @@
   &lt;/body&gt;
 &lt;/html&gt;</code></pre>
           </article>
+          <button class="lab-jump" type="button" data-jump-lab="lab-2">🧪 جرّب المثال التفاعلي: تجربة وسوم HTML وترميز UTF-8 مقابل ANSI | Try Lab →</button>
         </div>
       </details>
 
@@ -1038,6 +1224,7 @@
               </div>
             </div>
           </article>
+          <button class="lab-jump" type="button" data-jump-lab="lab-3">🧪 جرّب المثال التفاعلي: مقارنة px مقابل %، النص البديل alt وتنسيق النصوص | Try Lab →</button>
         </div>
       </details>
 
@@ -1117,6 +1304,7 @@
               </div>
             </div>
           </article>
+          <button class="lab-jump" type="button" data-jump-lab="lab-4">🧪 جرّب المثال التفاعلي: صانع الجداول الحي (th/td, cellpadding, colspan) | Try Lab →</button>
         </div>
       </details>
 
@@ -1215,6 +1403,7 @@ p {
               </div>
             </div>
           </article>
+          <button class="lab-jump" type="button" data-jump-lab="lab-5">🧪 جرّب المثال التفاعلي: مقارنة div مقابل span وطرق ربط CSS الثلاث | Try Lab →</button>
         </div>
       </details>
 
@@ -1325,8 +1514,251 @@ p {
               </div>
             </div>
           </article>
+          <button class="lab-jump" type="button" data-jump-lab="lab-6">🧪 جرّب المثال التفاعلي: صراع الوراثة ID/Class + مختبر Box Model والتوسيط | Try Lab →</button>
         </div>
       </details>
+    </section>
+
+    <!-- ==================== 1B. INTERACTIVE LABS PANEL ==================== -->
+    <section id="panel-labs" class="panel" role="tabpanel" aria-labelledby="tab-labs" hidden>
+      <div class="callout" style="background:var(--accent-soft); border-color:var(--accent-border);">
+        <p class="callout-title" style="color:var(--accent);">🧪 أمثلة تفاعلية حية لجميع المحاضرات (1 – 6) | Hands-On Interactive Labs (L1 – L6)</p>
+        <div class="bi">
+          <div class="ar">جرّب تعديل القيم والأزرار مباشرة لترى النتيجة والكود معاً في الوقت الحقيقي وترسّخ فهمك قبل الاختبار.</div>
+          <div class="en" dir="ltr">Tweak the sliders, toggles, and presets live to see both the visual result and generated code in real time.</div>
+        </div>
+      </div>
+
+      <!-- LAB 1: URL & DNS FLOW -->
+      <article class="lab-card" id="lab-1">
+        <div class="lab-head">
+          <span class="lec-num">L1</span>
+          <div>
+            <h2>مختبر 1: تحليل رابط URL ومحاكاة رحلة التصفح (Browser → DNS → Server)</h2>
+            <span>Lab 1: URL Anatomy &amp; Web Architecture Flow Simulator</span>
+          </div>
+        </div>
+        <div class="lab-controls">
+          <label>اختر موقعاً | Preset:
+            <select id="l1-preset">
+              <option value="https|www.ium.edu.sa|/courses/index.html|198.51.100.14|تعليمي + دولة السعودية (edu + ccTLD .sa)|Educational + Saudi Arabia (.edu.sa)">https://www.ium.edu.sa/courses/index.html</option>
+              <option value="https|www.shop.com|/products/cart.php|93.184.216.34|تجاري عام (.com) + تفاعلي (PHP)|Commercial (.com) + Dynamic (PHP)">https://www.shop.com/products/cart.php</option>
+              <option value="https|portal.gov.ae|/services/home.html|203.0.113.42|حكومي + دولة الإمارات (gov + ccTLD .ae)|Government + UAE (.gov.ae)">https://portal.gov.ae/services/home.html</option>
+              <option value="http|myblog.net|/about.html|192.0.2.88|شبكات عامة (.net) — غير مشفر HTTP|General network (.net) — unencrypted HTTP">http://myblog.net/about.html</option>
+            </select>
+          </label>
+          <button class="btn btn-primary" id="l1-run" type="button">▶ أرسل الطلب | Send Request</button>
+        </div>
+        <div class="lab-preview">
+          <div class="url-parts">
+            <span class="url-seg seg-proto" id="l1-proto">https://</span>
+            <span class="url-seg seg-domain" id="l1-domain">www.ium.edu.sa</span>
+            <span class="url-seg seg-path" id="l1-path">/courses/index.html</span>
+          </div>
+          <div class="bi" style="font-size:0.86rem;">
+            <div class="ar" id="l1-desc-ar"></div>
+            <div class="en" dir="ltr" id="l1-desc-en"></div>
+          </div>
+          <div class="flow-steps">
+            <div class="flow-node" id="l1-step-1">
+              <strong>1. المتصفح | Browser</strong>
+              <div style="font-size:0.8rem; color:var(--muted);" id="l1-s1-txt">جاهز لإرسال الطلب | Ready</div>
+            </div>
+            <div class="flow-node" id="l1-step-2">
+              <strong>2. نظام DNS</strong>
+              <div style="font-size:0.8rem; color:var(--muted);" id="l1-s2-txt">يحوّل النطاق لعنوان IP</div>
+            </div>
+            <div class="flow-node" id="l1-step-3">
+              <strong>3. الخادم | Web Server</strong>
+              <div style="font-size:0.8rem; color:var(--muted);" id="l1-s3-txt">يرسل HTML والصور</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- LAB 2: HTML TAGS + UTF-8 vs ANSI -->
+      <article class="lab-card" id="lab-2">
+        <div class="lab-head">
+          <span class="lec-num">L2</span>
+          <div>
+            <h2>مختبر 2: تجربة وسوم HTML وتأثير ترميز UTF-8 مقابل ANSI على العربية</h2>
+            <span>Lab 2: Live HTML Headings, Links &amp; UTF-8 vs. ANSI Encoding Demo</span>
+          </div>
+        </div>
+        <div class="lab-controls">
+          <label>العنوان | Heading:
+            <select id="l2-heading">
+              <option value="h1">&lt;h1&gt; (الأكبر | Largest)</option>
+              <option value="h2">&lt;h2&gt;</option>
+              <option value="h3">&lt;h3&gt;</option>
+              <option value="h4">&lt;h4&gt;</option>
+              <option value="h6">&lt;h6&gt; (الأصغر | Smallest)</option>
+            </select>
+          </label>
+          <label>الترميز | Encoding:
+            <select id="l2-enc">
+              <option value="utf8">UTF-8 (يدعم العربية ✓)</option>
+              <option value="ansi">ANSI (يشوّه العربية ✗)</option>
+            </select>
+          </label>
+          <label><input type="checkbox" id="l2-blank" checked> <code>target="_blank"</code> (تبويب جديد | New Tab)</label>
+        </div>
+        <div class="lab-preview">
+          <div id="l2-render"></div>
+        </div>
+        <pre><code id="l2-code"></code></pre>
+      </article>
+
+      <!-- LAB 3: px vs % + alt + TEXT FORMATTING -->
+      <article class="lab-card" id="lab-3">
+        <div class="lab-head">
+          <span class="lec-num">L3</span>
+          <div>
+            <h2>مختبر 3: مقارنة أبعاد الصور (px مقابل %) + النص البديل alt + تنسيق النصوص</h2>
+            <span>Lab 3: Fixed px vs. Responsive %, Broken Image alt &amp; Text Formatting</span>
+          </div>
+        </div>
+        <div class="lab-controls">
+          <label>عرض الشاشة | Screen Width: <input type="range" id="l3-screen" min="240" max="580" value="440"> <span id="l3-screen-val">440px</span></label>
+          <label><input type="checkbox" id="l3-broken"> محاكاة فشل تحميل الصورة (إظهار <code>alt</code>) | Simulate Broken Image</label>
+        </div>
+        <div class="lab-preview">
+          <div class="sim-viewport" id="l3-viewport" style="width:440px;">
+            <div style="font-size:0.78rem; color:var(--muted); margin-bottom:0.45rem;">شاشة المتصفح المحاكاة | Simulated Viewport</div>
+            <div class="img-sim-box" id="l3-fixed" style="width:320px; background:#0f172a;">width="320px" (ثابت — يخرج عن الشاشة الصغيرة!)</div>
+            <div class="img-sim-box" id="l3-pct" style="width:70%; background:#1d4ed8;">width="70%" (متجاوب مع حجم الشاشة ✓)</div>
+          </div>
+        </div>
+        <div class="lab-controls">
+          <span>جرّب وسم تنسيق نص | Try Formatting Tag:</span>
+          <div class="chip-row" id="l3-tags">
+            <button class="chip active" type="button" data-tag="strong">&lt;strong&gt;</button>
+            <button class="chip" type="button" data-tag="em">&lt;em&gt;</button>
+            <button class="chip" type="button" data-tag="mark">&lt;mark&gt;</button>
+            <button class="chip" type="button" data-tag="small">&lt;small&gt;</button>
+            <button class="chip" type="button" data-tag="ins">&lt;ins&gt;</button>
+            <button class="chip" type="button" data-tag="del">&lt;del&gt;</button>
+            <button class="chip" type="button" data-tag="sup">&lt;sup&gt;</button>
+            <button class="chip" type="button" data-tag="sub">&lt;sub&gt;</button>
+          </div>
+        </div>
+        <div class="lab-preview" id="l3-fmt-preview" style="font-size:1.05rem;"></div>
+        <pre><code id="l3-fmt-code"></code></pre>
+      </article>
+
+      <!-- LAB 4: INTERACTIVE HTML TABLE BUILDER -->
+      <article class="lab-card" id="lab-4">
+        <div class="lab-head">
+          <span class="lec-num">L4</span>
+          <div>
+            <h2>مختبر 4: صانع الجداول الحي (th مقابل td، cellpadding، cellspacing، و colspan)</h2>
+            <span>Lab 4: Interactive HTML Table Builder (th vs. td, padding/spacing &amp; colspan)</span>
+          </div>
+        </div>
+        <div class="lab-controls">
+          <label><code>border</code>: <input type="range" id="l4-border" min="0" max="4" value="2"> <span id="l4-border-v">2</span></label>
+          <label><code>cellpadding</code>: <input type="range" id="l4-pad" min="2" max="18" value="10"> <span id="l4-pad-v">10</span></label>
+          <label><code>cellspacing</code>: <input type="range" id="l4-spc" min="0" max="12" value="0"> <span id="l4-spc-v">0</span></label>
+          <label><input type="checkbox" id="l4-use-th" checked> استخدام <code>&lt;th&gt;</code> للرأس | Use &lt;th&gt; Header</label>
+          <label><input type="checkbox" id="l4-colspan" checked> دمج <code>colspan="3"</code> للمجموع | Merge Total Row</label>
+        </div>
+        <div class="lab-preview" id="l4-preview" style="overflow-x:auto;"></div>
+        <pre><code id="l4-code"></code></pre>
+      </article>
+
+      <!-- LAB 5: DIV vs SPAN + 3 CSS METHODS -->
+      <article class="lab-card" id="lab-5">
+        <div class="lab-head">
+          <span class="lec-num">L5</span>
+          <div>
+            <h2>مختبر 5: الفرق البصري بين &lt;div&gt; و &lt;span&gt; + طرق ربط CSS الثلاث</h2>
+            <span>Lab 5: Block &lt;div&gt; vs. Inline &lt;span&gt; + Inline / Internal / External CSS</span>
+          </div>
+        </div>
+        <div class="lab-controls">
+          <label>الحاوية | Container:
+            <select id="l5-el">
+              <option value="span">&lt;span&gt; (سطري Inline — يبقى داخل السطر)</option>
+              <option value="div">&lt;div&gt; (كتلي Block — يشغل سطراً مستقلاً)</option>
+            </select>
+          </label>
+          <label>اللون | Color:
+            <select id="l5-color">
+              <option value="#be123c">أحمر | red</option>
+              <option value="#1d4ed8">أزرق | blue</option>
+              <option value="#047857">أخضر | green</option>
+            </select>
+          </label>
+          <label>طريقة الربط | Method:
+            <select id="l5-method">
+              <option value="external">External CSS (&lt;link&gt;) ⭐</option>
+              <option value="internal">Internal CSS (&lt;style&gt;)</option>
+              <option value="inline">Inline CSS (style="...")</option>
+            </select>
+          </label>
+        </div>
+        <div class="lab-preview" id="l5-preview" style="font-size:1.02rem; line-height:2;"></div>
+        <pre><code id="l5-code"></code></pre>
+      </article>
+
+      <!-- LAB 6: INHERITANCE / ID vs CLASS + BOX MODEL & AUTO-CENTER -->
+      <article class="lab-card" id="lab-6">
+        <div class="lab-head">
+          <span class="lec-num">L6</span>
+          <div>
+            <h2>مختبر 6: صراع الأولوية والوراثة (ID vs Class) + نموذج الصندوق والتوسيط التلقائي</h2>
+            <span>Lab 6: CSS Inheritance &amp; Specificity Arena + Box Model &amp; margin: 0 auto</span>
+          </div>
+        </div>
+
+        <h3 class="bi-inline" style="margin:0 0 0.55rem; font-size:0.95rem; color:var(--accent);">
+          <span>أ) اختبر من يفوز عند التعارض (الوراثة، Class، ID، والتنسيق المباشر للابن)</span>
+          <span class="en">A) Specificity &amp; Inheritance Conflict Tester</span>
+        </h3>
+        <div class="spec-grid">
+          <label class="spec-opt"><input type="checkbox" id="l6-body" checked><span class="swatch" style="background:#334155;"></span><span>الأب <code>body</code> (رمادي)</span></label>
+          <label class="spec-opt"><input type="checkbox" id="l6-class" checked><span class="swatch" style="background:#047857;"></span><span>الفئة <code>.note</code> (أخضر)</span></label>
+          <label class="spec-opt"><input type="checkbox" id="l6-id"><span class="swatch" style="background:#1d4ed8;"></span><span>المعرّف <code>#main-box</code> (أزرق)</span></label>
+          <label class="spec-opt"><input type="checkbox" id="l6-child"><span class="swatch" style="background:#be123c;"></span><span>تنسيق مباشر للابن <code>style</code> (أحمر)</span></label>
+        </div>
+        <div class="lab-preview">
+          <div id="l6-spec-result" style="font-size:1.15rem; font-weight:700; margin-bottom:0.45rem;">
+            مرحباً بكم في مقرر تقنيات الإنترنت | Welcome to Internet Technologies
+          </div>
+          <div class="bi" style="font-size:0.86rem;">
+            <div class="ar" id="l6-spec-ar"></div>
+            <div class="en" dir="ltr" id="l6-spec-en"></div>
+          </div>
+        </div>
+
+        <h3 class="bi-inline" style="margin:1.1rem 0 0.55rem; font-size:0.95rem; color:var(--accent);">
+          <span>ب) مختبر نموذج الصندوق (padding / border / margin) والتوسيط التلقائي</span>
+          <span class="en">B) Interactive Box Model &amp; margin: 0 auto</span>
+        </h3>
+        <div class="lab-controls">
+          <label><code>width</code>: <input type="range" id="l6-w" min="45" max="100" value="75"> <span id="l6-w-v">75%</span></label>
+          <label><code>padding</code> (داخلي): <input type="range" id="l6-p" min="0" max="36" value="18"> <span id="l6-p-v">18px</span></label>
+          <label><code>border</code>: <input type="range" id="l6-b" min="0" max="8" value="3"> <span id="l6-b-v">3px</span></label>
+          <label>النمط | Style:
+            <select id="l6-bs">
+              <option value="solid">solid (متصل)</option>
+              <option value="dashed">dashed (متقطع)</option>
+              <option value="dotted">dotted (منقط)</option>
+            </select>
+          </label>
+          <label><code>margin</code> (خارجي): <input type="range" id="l6-m" min="0" max="36" value="16"> <span id="l6-m-v">16px</span></label>
+          <label><input type="checkbox" id="l6-auto" checked> <code>margin: auto</code> (توسيط تلقائي | Auto-Center)</label>
+        </div>
+        <div class="box-stage">
+          <div style="font-size:0.75rem; color:#92400e; margin-bottom:0.35rem;">المنطقة الصفراء = Margin (هامش خارجي) | المنطقة الخضراء = Padding (هامش داخلي)</div>
+          <div class="box-demo" id="l6-box">
+            <div class="box-inner">
+              <strong>محتوى الحاوية <code>#wrapper</code> | Box Content</strong>
+            </div>
+          </div>
+        </div>
+        <pre><code id="l6-box-code"></code></pre>
+      </article>
     </section>
 
     <!-- ==================== 2. INTERACTIVE QUIZ PANEL ==================== -->
@@ -1909,15 +2341,25 @@ p {
     const tabs = document.querySelectorAll('.tab-btn');
     const panels = {
       summary: document.getElementById('panel-summary'),
+      labs: document.getElementById('panel-labs'),
       quiz: document.getElementById('panel-quiz'),
       cards: document.getElementById('panel-cards')
     };
 
+    function activateTab(target) {
+      tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === target)));
+      Object.entries(panels).forEach(([key, el]) => { el.hidden = key !== target; });
+    }
+
     tabs.forEach(btn => {
+      btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll('[data-jump-lab]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const target = btn.dataset.tab;
-        tabs.forEach(t => t.setAttribute('aria-selected', String(t === btn)));
-        Object.entries(panels).forEach(([key, el]) => { el.hidden = key !== target; });
+        activateTab('labs');
+        const el = document.getElementById(btn.dataset.jumpLab);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
 
@@ -2255,9 +2697,349 @@ p {
       }
     });
 
+    // ==================== 5. INTERACTIVE LABS (L1–L6) ====================
+    // Lab 1: URL Breakdown & DNS Flow
+    const l1Preset = document.getElementById('l1-preset');
+    let l1Timers = [];
+    function renderLab1() {
+      const [proto, domain, path, ip, descAr, descEn] = l1Preset.value.split('|');
+      document.getElementById('l1-proto').textContent = proto + '://';
+      document.getElementById('l1-domain').textContent = domain;
+      document.getElementById('l1-path').textContent = path;
+      document.getElementById('l1-desc-ar').textContent = `البروتوكول: ${proto.toUpperCase()} • نوع النطاق: ${descAr} • المسار: ${path}`;
+      document.getElementById('l1-desc-en').textContent = `Protocol: ${proto.toUpperCase()} • Domain: ${descEn} • Path: ${path}`;
+      [1, 2, 3].forEach(n => document.getElementById('l1-step-' + n).classList.remove('active', 'done'));
+      document.getElementById('l1-s1-txt').textContent = 'جاهز لإرسال الطلب | Ready';
+      document.getElementById('l1-s2-txt').textContent = `يحوّل ${domain} إلى IP`;
+      document.getElementById('l1-s3-txt').textContent = `يرسل ${path} والصور`;
+    }
+    l1Preset.addEventListener('change', () => { l1Timers.forEach(clearTimeout); renderLab1(); });
+    document.getElementById('l1-run').addEventListener('click', () => {
+      l1Timers.forEach(clearTimeout);
+      renderLab1();
+      const [, domain, path, ip] = l1Preset.value.split('|');
+      const s1 = document.getElementById('l1-step-1');
+      const s2 = document.getElementById('l1-step-2');
+      const s3 = document.getElementById('l1-step-3');
+      s1.classList.add('active');
+      document.getElementById('l1-s1-txt').textContent = `طلب ${domain} | Requesting...`;
+      l1Timers.push(setTimeout(() => {
+        s1.classList.replace('active', 'done');
+        s2.classList.add('active');
+        document.getElementById('l1-s2-txt').textContent = `تم التحويل: ${ip} ✓`;
+      }, 650));
+      l1Timers.push(setTimeout(() => {
+        s2.classList.replace('active', 'done');
+        s3.classList.add('active');
+        document.getElementById('l1-s3-txt').textContent = `تم إرسال ${path} وعرض الصفحة ✓`;
+      }, 1350));
+      l1Timers.push(setTimeout(() => {
+        s3.classList.replace('active', 'done');
+      }, 1950));
+    });
+
+    // Lab 2: HTML Tags + UTF-8 vs ANSI
+    const l2Heading = document.getElementById('l2-heading');
+    const l2Enc = document.getElementById('l2-enc');
+    const l2Blank = document.getElementById('l2-blank');
+    function renderLab2() {
+      const h = l2Heading.value;
+      const isUtf = l2Enc.value === 'utf8';
+      const blank = l2Blank.checked;
+      const titleTxt = isUtf ? 'مرحباً بكم في تقنيات الإنترنت' : 'Ù…Ø±Ø­Ø¨Ø§Ù‹ Ø¨ÙƒÙ… ÙÙŠ ØªÙ‚Ù†ÙŠØ§Øª Ø§Ù„Ø¥Ù†ØªØ±Ù†Øª';
+      const paraTxt = isUtf
+        ? 'تم حفظ الصفحة بترميز UTF-8 فتظهر العربية بوضوح.'
+        : 'ØªÙ… Ø­ÙØ¸ Ø§Ù„ØµÙØ­Ø© Ø¨ØªØ±Ù…ÙŠØ² ANSI ÙØªØ´ÙˆÙ‘Ù‡ Ø§Ù„Ù†Øµ Ø§Ù„Ø¹Ø±Ø¨ÙŠ!';
+      const linkTxt = isUtf ? 'زيارة موقع الجامعة' : 'Ø²ÙŠØ§Ø±Ø© Ù…ÙˆÙ‚Ø¹ Ø§Ù„Ø¬Ø§Ù…Ø¹Ø©';
+
+      const box = document.getElementById('l2-render');
+      box.innerHTML = '';
+      const hEl = document.createElement(h);
+      hEl.style.margin = '0 0 0.4rem';
+      hEl.textContent = titleTxt;
+      const pEl = document.createElement('p');
+      pEl.style.margin = '0 0 0.5rem';
+      pEl.textContent = paraTxt;
+      const aEl = document.createElement('a');
+      aEl.href = 'https://example.com';
+      if (blank) { aEl.target = '_blank'; aEl.rel = 'noopener noreferrer'; }
+      aEl.textContent = linkTxt + (blank ? ' ↗ (تبويب جديد | New Tab)' : ' (نفس الصفحة | Same Tab)');
+      box.append(hEl, pEl, aEl);
+
+      const targetAttr = blank ? ' target="_blank"' : '';
+      document.getElementById('l2-code').textContent =
+`<!-- Saved with: ${isUtf ? 'UTF-8 (Recommended ✓)' : 'ANSI (Breaks Arabic ✗)'} -->
+<html>
+  <head><meta charset="${isUtf ? 'UTF-8' : 'windows-1252'}"></head>
+  <body>
+    <${h}>مرحباً بكم في تقنيات الإنترنت</${h}>
+    <p>تم حفظ الصفحة بترميز ${isUtf ? 'UTF-8' : 'ANSI'}.</p>
+    <a href="https://example.com"${targetAttr}>زيارة موقع الجامعة</a>
+  </body>
+</html>`;
+    }
+    [l2Heading, l2Enc, l2Blank].forEach(el => el.addEventListener('input', renderLab2));
+
+    // Lab 3: px vs %, alt & Text Formatting
+    const l3Screen = document.getElementById('l3-screen');
+    const l3Broken = document.getElementById('l3-broken');
+    let l3Tag = 'strong';
+    function renderLab3() {
+      const w = l3Screen.value;
+      document.getElementById('l3-screen-val').textContent = w + 'px';
+      document.getElementById('l3-viewport').style.width = w + 'px';
+      const broken = l3Broken.checked;
+      const fBox = document.getElementById('l3-fixed');
+      const pBox = document.getElementById('l3-pct');
+      fBox.classList.toggle('broken', broken);
+      pBox.classList.toggle('broken', broken);
+      fBox.textContent = broken
+        ? '🖼️ [فشل التحميل] alt="شعار الجامعة — مقاس ثابت 320px"'
+        : 'width="320px" (ثابت — لا يتصغر مع الشاشة الصغيرة!)';
+      pBox.textContent = broken
+        ? '🖼️ [فشل التحميل] alt="شعار الجامعة — مقاس متجاوب 70%"'
+        : `width="70%" (متجاوب تلقائياً ≈ ${Math.round(w * 0.7)}px ✓)`;
+
+      const prev = document.getElementById('l3-fmt-preview');
+      prev.innerHTML = '';
+      const before = document.createTextNode('مثال عملي | Live Example: H');
+      if (l3Tag === 'sup') {
+        prev.append(document.createTextNode('المعادلة | Formula: X'), Object.assign(document.createElement('sup'), { textContent: '2' }), document.createTextNode(' + Y'), Object.assign(document.createElement('sup'), { textContent: '3' }));
+        document.getElementById('l3-fmt-code').textContent = '<p>X<sup>2</sup> + Y<sup>3</sup></p>';
+      } else if (l3Tag === 'sub') {
+        prev.append(before, Object.assign(document.createElement('sub'), { textContent: '2' }), document.createTextNode('O (صيغة الماء | Water Formula)'));
+        document.getElementById('l3-fmt-code').textContent = '<p>H<sub>2</sub>O</p>';
+      } else {
+        const sample = document.createElement(l3Tag);
+        sample.textContent = 'تقنيات الإنترنت (Internet Technologies)';
+        prev.append(document.createTextNode('نص عادي — '), sample, document.createTextNode(' — نص عادي'));
+        document.getElementById('l3-fmt-code').textContent = `<p>نص عادي — <${l3Tag}>تقنيات الإنترنت</${l3Tag}> — نص عادي</p>`;
+      }
+    }
+    l3Screen.addEventListener('input', renderLab3);
+    l3Broken.addEventListener('change', renderLab3);
+    document.getElementById('l3-tags').addEventListener('click', e => {
+      const chip = e.target.closest('.chip');
+      if (!chip) return;
+      document.querySelectorAll('#l3-tags .chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      l3Tag = chip.dataset.tag;
+      renderLab3();
+    });
+
+    // Lab 4: Interactive HTML Table Builder
+    const l4B = document.getElementById('l4-border');
+    const l4P = document.getElementById('l4-pad');
+    const l4S = document.getElementById('l4-spc');
+    const l4Th = document.getElementById('l4-use-th');
+    const l4Cs = document.getElementById('l4-colspan');
+    function renderLab4() {
+      const b = l4B.value, p = l4P.value, s = l4S.value;
+      const useTh = l4Th.checked, useCs = l4Cs.checked;
+      document.getElementById('l4-border-v').textContent = b;
+      document.getElementById('l4-pad-v').textContent = p;
+      document.getElementById('l4-spc-v').textContent = s;
+
+      const wrap = document.getElementById('l4-preview');
+      wrap.innerHTML = '';
+      const tbl = document.createElement('table');
+      tbl.style.width = '100%';
+      tbl.style.borderCollapse = s === '0' ? 'collapse' : 'separate';
+      tbl.style.borderSpacing = s + 'px';
+      tbl.style.border = b > 0 ? `${b}px solid #1e293b` : 'none';
+
+      const styleCell = (el, isHeader) => {
+        el.style.border = b > 0 ? `${b}px solid #475569` : '1px dotted #cbd5e1';
+        el.style.padding = p + 'px';
+        el.style.textAlign = isHeader ? 'center' : 'right';
+        el.style.fontWeight = isHeader ? '700' : '400';
+        el.style.background = isHeader ? '#e2e8f0' : '#fff';
+      };
+
+      const rows = [
+        ['الرقم | #', 'اسم الطالب | Student', 'التخصص | Major'],
+        ['1', 'Ahmed Mohammed', 'Computer Science'],
+        ['2', 'Sara Abdullah', 'Information Technology']
+      ];
+      rows.forEach((r, ri) => {
+        const tr = document.createElement('tr');
+        const cellTag = (ri === 0 && useTh) ? 'th' : 'td';
+        r.forEach(val => {
+          const cell = document.createElement(cellTag);
+          cell.textContent = val;
+          styleCell(cell, ri === 0 && useTh);
+          tr.appendChild(cell);
+        });
+        tbl.appendChild(tr);
+      });
+
+      const foot = document.createElement('tr');
+      if (useCs) {
+        const td = document.createElement('td');
+        td.colSpan = 3;
+        td.textContent = 'إجمالي عدد الطلاب: 2 | Total Students: 2 (colspan="3")';
+        styleCell(td, false);
+        td.style.background = '#eff6ff';
+        td.style.textAlign = 'center';
+        foot.appendChild(td);
+      } else {
+        ['الإجمالي', '2 طلاب', '—'].forEach(v => {
+          const td = document.createElement('td');
+          td.textContent = v;
+          styleCell(td, false);
+          foot.appendChild(td);
+        });
+      }
+      tbl.appendChild(foot);
+      wrap.appendChild(tbl);
+
+      const hTag = useTh ? 'th' : 'td';
+      const footCode = useCs
+        ? `  <tr><td colspan="3">إجمالي عدد الطلاب: 2</td></tr>`
+        : `  <tr><td>الإجمالي</td><td>2 طلاب</td><td>—</td></tr>`;
+      document.getElementById('l4-code').textContent =
+`<table border="${b}" cellpadding="${p}" cellspacing="${s}" width="100%">
+  <tr><${hTag}>#</${hTag}><${hTag}>Student</${hTag}><${hTag}>Major</${hTag}></tr>
+  <tr><td>1</td><td>Ahmed Mohammed</td><td>Computer Science</td></tr>
+  <tr><td>2</td><td>Sara Abdullah</td><td>Information Technology</td></tr>
+${footCode}
+</table>`;
+    }
+    [l4B, l4P, l4S, l4Th, l4Cs].forEach(el => el.addEventListener('input', renderLab4));
+
+    // Lab 5: div vs span + 3 CSS Methods
+    const l5El = document.getElementById('l5-el');
+    const l5Color = document.getElementById('l5-color');
+    const l5Method = document.getElementById('l5-method');
+    function renderLab5() {
+      const tag = l5El.value;
+      const color = l5Color.value;
+      const method = l5Method.value;
+      const prev = document.getElementById('l5-preview');
+      prev.innerHTML = '';
+      const node = document.createElement(tag);
+      node.textContent = tag === 'div'
+        ? 'هذا عنصر <div> كتلي (Block) — يأخذ سطراً كاملاً مستقلاً!'
+        : 'هذا عنصر <span> سطري (Inline) داخل نفس السطر';
+      node.style.color = color;
+      node.style.fontWeight = '700';
+      node.style.background = '#fef9c3';
+      node.style.border = '2px dashed ' + color;
+      node.style.padding = '2px 8px';
+      node.style.borderRadius = '6px';
+      prev.append(
+        document.createTextNode('بداية الفقرة: '),
+        node,
+        document.createTextNode(' — نهاية الفقرة.')
+      );
+
+      let code = '';
+      if (method === 'external') {
+        code =
+`<!-- index.html -->
+<head>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <p>بداية الفقرة: <${tag} class="highlight">النص المحدد</${tag}> — نهاية الفقرة.</p>
+</body>
+
+/* style.css */
+.highlight { color: ${color}; font-weight: bold; }`;
+      } else if (method === 'internal') {
+        code =
+`<head>
+  <style>
+    ${tag}.highlight { color: ${color}; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <p>بداية الفقرة: <${tag} class="highlight">النص المحدد</${tag}> — نهاية الفقرة.</p>
+</body>`;
+      } else {
+        code =
+`<p>بداية الفقرة:
+  <${tag} style="color: ${color}; font-weight: bold;">النص المحدد</${tag}>
+— نهاية الفقرة.</p>`;
+      }
+      document.getElementById('l5-code').textContent = code;
+    }
+    [l5El, l5Color, l5Method].forEach(el => el.addEventListener('change', renderLab5));
+
+    // Lab 6A: Specificity & Inheritance Arena
+    const l6Body = document.getElementById('l6-body');
+    const l6Class = document.getElementById('l6-class');
+    const l6Id = document.getElementById('l6-id');
+    const l6Child = document.getElementById('l6-child');
+    function renderLab6Spec() {
+      const res = document.getElementById('l6-spec-result');
+      const ar = document.getElementById('l6-spec-ar');
+      const en = document.getElementById('l6-spec-en');
+      if (l6Child.checked) {
+        res.style.color = '#be123c';
+        ar.textContent = 'الفائز: التنسيق المباشر على الابن (أحمر) — يلغي أي قيمة موروثة حتى من ID أو Class!';
+        en.textContent = 'Winner: Direct inline child style (Red) — overrides all inherited styles, even from ID or Class!';
+      } else if (l6Id.checked) {
+        res.style.color = '#1d4ed8';
+        ar.textContent = 'الفائز: المعرّف #main-box (أزرق) — لأن ID فريد وأكثر تخصيصاً من Class و body.';
+        en.textContent = 'Winner: #main-box ID (Blue) — ID always beats Class and body inheritance because it is more specific.';
+      } else if (l6Class.checked) {
+        res.style.color = '#047857';
+        ar.textContent = 'الفائز: الفئة .note (أخضر) — تتفوق على الوراثة العامة من body.';
+        en.textContent = 'Winner: .note Class (Green) — overrides general body inheritance.';
+      } else if (l6Body.checked) {
+        res.style.color = '#334155';
+        ar.textContent = 'الفائز: وراثة الأب body (رمادي) — يرث الابن اللون تلقائياً عند غياب تنسيق مخصص.';
+        en.textContent = 'Winner: Inherited from parent body (Slate) — inherited automatically when no closer rule applies.';
+      } else {
+        res.style.color = '#000000';
+        ar.textContent = 'الافتراضي للمتصفح (أسود) — لم تُفعّل أي قاعدة CSS.';
+        en.textContent = 'Browser default (Black) — no CSS rules active.';
+      }
+    }
+    [l6Body, l6Class, l6Id, l6Child].forEach(el => el.addEventListener('change', renderLab6Spec));
+
+    // Lab 6B: Interactive Box Model + Auto-Center
+    const l6W = document.getElementById('l6-w');
+    const l6P = document.getElementById('l6-p');
+    const l6B = document.getElementById('l6-b');
+    const l6Bs = document.getElementById('l6-bs');
+    const l6M = document.getElementById('l6-m');
+    const l6Auto = document.getElementById('l6-auto');
+    function renderLab6Box() {
+      const w = l6W.value, p = l6P.value, b = l6B.value, bs = l6Bs.value, m = l6M.value;
+      const auto = l6Auto.checked;
+      document.getElementById('l6-w-v').textContent = w + '%';
+      document.getElementById('l6-p-v').textContent = p + 'px';
+      document.getElementById('l6-b-v').textContent = b + 'px';
+      document.getElementById('l6-m-v').textContent = m + 'px';
+
+      const box = document.getElementById('l6-box');
+      box.style.width = w + '%';
+      box.style.padding = p + 'px';
+      box.style.border = `${b}px ${bs} #1d4ed8`;
+      box.style.margin = auto ? `${m}px auto` : `${m}px 0`;
+
+      document.getElementById('l6-box-code').textContent =
+`#wrapper {
+  width: ${w}%;
+  padding: ${p}px;          /* inner space */
+  border: ${b}px ${bs} #1d4ed8;
+  margin: ${auto ? `${m}px auto` : `${m}px 0`};  /* ${auto ? 'auto-centered horizontally ✓' : 'outer space only'} */
+}`;
+    }
+    [l6W, l6P, l6B, l6Bs, l6M, l6Auto].forEach(el => el.addEventListener('input', renderLab6Box));
+
     // Init
     renderQuiz();
     renderCard();
+    renderLab1();
+    renderLab2();
+    renderLab3();
+    renderLab4();
+    renderLab5();
+    renderLab6Spec();
+    renderLab6Box();
   </script>
 </body>
 </html>
